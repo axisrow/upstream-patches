@@ -1,34 +1,26 @@
-name: Synthetic patch queue
+name: Codex 0.180.0 account routing fixture
 on:
   push:
-  pull_request:
-  workflow_dispatch:
+    branches: [qa/codex-69776-1223]
 permissions:
   contents: read
-concurrency:
-  group: synthetic-pilot-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
-  synthetic-pilot:
+  routing-fixture:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Run six synthetic Git patch queue cases
-        run: python3 test_pilot.py
-      - name: Check report and unchanged tracked files
+      - name: Download exact official release and verify SHA256
         run: |
-          python3 - <<'PY'
-          import json
-          with open('report.json') as f:
-              report = json.load(f)
-          expected = {'A_known_bug_patch': 'PASS', 'B_official_fix_simulated_retire': 'PASS', 'C_conflict_no_release': 'BLOCKED', 'D_infra_failure_no_release': 'BLOCKED', 'E_identical_input_no_build': 'NO_OP', 'F_reject_missing_repro': 'BLOCKED'}
-          assert report['synthetic'] is True and report['official_release'] is False
-          assert report['cases_passed'] == 6 and report['inference_requests'] == 0
-          assert {k: v['status'] for k, v in report['results'].items()} == expected
-          assert report['synthetic_artifacts_created'] == 2
-          print(json.dumps(report, indent=2))
-          PY
-          git diff --exit-code
+          set -eu
+          archive="$RUNNER_TEMP/codex.tar.gz"
+          curl --fail --location --silent --show-error --max-time 180 'https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-x86_64-unknown-linux-musl.tar.gz' -o "$archive"
+          echo "5e71d014a798f154f0bf569f7b3b580b6506ddc3981fadbe8c7947c9bb8ea008  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" codex-x86_64-unknown-linux-musl
+          "$RUNNER_TEMP/codex-x86_64-unknown-linux-musl" --version
+      - name: Healthy control and delayed mock in a private network namespace
+        run: |
+          set -eu
+          sudo unshare --net -- bash -euc 'ip link set lo up; test "$(ip -o link show | wc -l)" -eq 1; test -z "$(ip route show)"; exec runuser -u "$1" -- env -i PATH=/usr/bin:/bin /usr/bin/python3 "$2" "$3"' _ "$(id -un)" "$GITHUB_WORKSPACE/repro-69776.py" "$RUNNER_TEMP/codex-x86_64-unknown-linux-musl"
