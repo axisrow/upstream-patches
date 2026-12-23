@@ -1,0 +1,19 @@
+From e2ba01a699d5ca2914d25ec06b05b4d693b11318 Mon Sep 17 00:00:00 2001
+From: Synthetic QA <qa@example.invalid>
+Date: Wed, 23 Dec 2026 17:47:59 +0700
+Subject: [PATCH] fix synthetic calculation defect
+
+---
+ calculator.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/calculator.py b/calculator.py
+index 3a04792..02b3fd7 100644
+--- a/calculator.py
++++ b/calculator.py
+@@ -1,2 +1,2 @@
+ def total(qty, price):
+-    return qty + price
++    return qty * price
+-- 
+2.47.3

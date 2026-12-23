@@ -1,0 +1,107 @@
+{
+  "synthetic": true,
+  "official_release": false,
+  "cases_passed": 6,
+  "inference_requests": 0,
+  "synthetic_artifacts_created": 2,
+  "elapsed_seconds": 2.986,
+  "results": {
+    "A_known_bug_patch": {
+      "status": "PASS",
+      "synthetic": true,
+      "base_sha": "ef81680b0fff71f86af8ea06afd2750ecf360951",
+      "head_sha": "440344a4e4c59fc7ffd4c764e02f254ec9b9a7e2",
+      "fingerprint": "153cae48294d02cba77e6964e29fb9f429f60ea65fabce4103c21a49c49f1974",
+      "artifact_sha256": "0b79ceb43539b6d343588a8ef5ac4bcb9f5c4eec1d77df1e2d6a995591456326",
+      "events": [
+        {
+          "patch": "synthetic-calculator-bug",
+          "probe": "clean_upstream",
+          "result": "KNOWN_FAIL"
+        },
+        {
+          "patch": "synthetic-calculator-bug",
+          "probe": "after_apply",
+          "result": "PASS"
+        },
+        {
+          "patch": "synthetic-calculator-bug",
+          "probe": "final_tree",
+          "result": "PASS"
+        }
+      ],
+      "builds": 1,
+      "probes": 3,
+      "elapsed_seconds": 0.719,
+      "case_elapsed_seconds": 0.726
+    },
+    "B_official_fix_simulated_retire": {
+      "status": "PASS",
+      "synthetic": true,
+      "base_sha": "aa144f2e09244f71f1f0e0674d3cd69fe585f0b4",
+      "head_sha": "aa144f2e09244f71f1f0e0674d3cd69fe585f0b4",
+      "fingerprint": "73394505668d14f93728b97fba6fffe21f133beeb0c5d58a09c4137ea20a43aa",
+      "artifact_sha256": "8bc6343e462c9789c0eaa551df8695704236c8359b0a66d3d6593ff94f74d324",
+      "events": [
+        {
+          "patch": "synthetic-calculator-bug",
+          "probe": "clean_upstream",
+          "result": "PASS"
+        },
+        {
+          "patch": "synthetic-calculator-bug",
+          "action": "RETIRE"
+        },
+        {
+          "patch": "synthetic-calculator-bug",
+          "probe": "final_tree",
+          "result": "PASS"
+        }
+      ],
+      "builds": 1,
+      "probes": 2,
+      "elapsed_seconds": 0.55,
+      "case_elapsed_seconds": 0.552
+    },
+    "C_conflict_no_release": {
+      "status": "BLOCKED",
+      "reason": "synthetic-calculator-bug: patch conflict or apply failure",
+      "events": [
+        {
+          "patch": "synthetic-calculator-bug",
+          "probe": "clean_upstream",
+          "result": "KNOWN_FAIL"
+        }
+      ],
+      "builds": 0,
+      "elapsed_seconds": 0.911,
+      "case_elapsed_seconds": 0.911
+    },
+    "D_infra_failure_no_release": {
+      "status": "BLOCKED",
+      "reason": "synthetic-calculator-bug: unexpected probe exit 1; no recognized result",
+      "events": [],
+      "builds": 0,
+      "elapsed_seconds": 0.225,
+      "case_elapsed_seconds": 0.225
+    },
+    "E_identical_input_no_build": {
+      "status": "NO_OP",
+      "base_sha": "ef81680b0fff71f86af8ea06afd2750ecf360951",
+      "fingerprint": "153cae48294d02cba77e6964e29fb9f429f60ea65fabce4103c21a49c49f1974",
+      "artifact_sha256": "0b79ceb43539b6d343588a8ef5ac4bcb9f5c4eec1d77df1e2d6a995591456326",
+      "builds": 0,
+      "probes": 0,
+      "elapsed_seconds": 0.009,
+      "case_elapsed_seconds": 0.009
+    },
+    "F_reject_missing_repro": {
+      "status": "BLOCKED",
+      "reason": "synthetic upstream repro link required; no real issue is fabricated",
+      "events": [],
+      "builds": 0,
+      "elapsed_seconds": 0.0,
+      "case_elapsed_seconds": 0.0
+    }
+  }
+}

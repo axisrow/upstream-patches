@@ -1,0 +1,1 @@
+{"patches": [{"fail_marker": "KNOWN_BUG:TOTAL", "id": "synthetic-calculator-bug", "pass_marker": "PASS:TOTAL", "patch": "bug.patch", "test": "repro.py", "upstream_repro": "https://example.invalid/synthetic/issue/1#repro"}], "synthetic": true}

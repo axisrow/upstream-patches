@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/report.json
+/fixture-manifest.json
+/fixture.patch
+/fixture-repro.py

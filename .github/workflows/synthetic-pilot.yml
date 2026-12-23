@@ -1,0 +1,34 @@
+name: Synthetic patch queue
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: synthetic-pilot-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  synthetic-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Run six synthetic Git patch queue cases
+        run: python3 test_pilot.py
+      - name: Check report and unchanged tracked files
+        run: |
+          python3 - <<'PY'
+          import json
+          with open('report.json') as f:
+              report = json.load(f)
+          expected = {'A_known_bug_patch': 'PASS', 'B_official_fix_simulated_retire': 'PASS', 'C_conflict_no_release': 'BLOCKED', 'D_infra_failure_no_release': 'BLOCKED', 'E_identical_input_no_build': 'NO_OP', 'F_reject_missing_repro': 'BLOCKED'}
+          assert report['synthetic'] is True and report['official_release'] is False
+          assert report['cases_passed'] == 6 and report['inference_requests'] == 0
+          assert {k: v['status'] for k, v in report['results'].items()} == expected
+          assert report['synthetic_artifacts_created'] == 2
+          print(json.dumps(report, indent=2))
+          PY
+          git diff --exit-code
